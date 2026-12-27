@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Little Journey to Sean's Heart — By Ali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-1: #e0f2fe;
+      --blue-2: #bde0fe;
+      --blue-3: #a2d2ff;
+      --pink-1: #ffe5ec;
+      --pink-2: #ffc8dd;
+      --pink-3: #ffafcc;
+      --navy: #1d3557;
+      --navy-soft: #3a5a8c;
+      --berry: #c9184a;
+      --berry-soft: #e56b6f;
+      --paper: #fffdff;
+      --cream: #f4faff;
+      --pink: var(--pink-2);
+      --pink-deep: var(--pink-3);
+      --lavender: var(--blue-2);
+      --baby-blue: var(--blue-1);
+      --dusty-pink: var(--pink-3);
+      --burgundy: var(--navy);
+      --burgundy-light: var(--berry);
+      --gold: #8fb8ed;
+      --text: #1d3557;
+      --muted: #4a6588;
+      --shadow: 0 14px 36px rgba(29, 53, 87, 0.14);
+      --font-pixel: 'Silkscreen', monospace;
+      --font-body: 'Quicksand', sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-script: 'Caveat', cursive;
+      --font-dancing: 'Dancing Script', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(162, 210, 255, 0.72) 0%, transparent 44%),
+        radial-gradient(circle at 86% 14%, rgba(255, 200, 221, 0.78) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(189, 224, 254, 0.7) 0%, transparent 48%),
+        linear-gradient(135deg, var(--blue-1) 0%, var(--pink-1) 50%, var(--blue-2) 100%);
+      position: relative;
+    }
+
+    /* Ambient floating background layer */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-112vh) rotate(24deg) scale(1.1); opacity: 0; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Top HUD Bar */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, rgba(224, 242, 254, 0.92), rgba(255, 229, 236, 0.92));
+      backdrop-filter: blur(8px);
+      border-bottom: 2px dashed rgba(162, 210, 255, 0.9);
+      box-shadow: 0 4px 16px rgba(29, 53, 87, 0.08);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1.5px solid var(--blue-3);
+      border-radius: 999px;
+      padding: 4px 10px;
+      box-shadow: 0 2px 6px rgba(29, 53, 87, 0.06);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      border: 1.5px solid var(--pink-3);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: linear-gradient(135deg, var(--blue-2), var(--pink-2));
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active {
+      background: linear-gradient(135deg, var(--navy-soft), var(--berry));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Main App Container */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 78px 14px 48px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .panel {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.65) 55%, rgba(255, 229, 236, 0.72) 100%);
+      border: 2.5px solid var(--blue-3);
+      border-radius: 24px;
+      padding: clamp(20px, 4vw, 34px);
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 17px;
+      border: 1.5px dashed rgba(255, 175, 204, 0.85);
+      pointer-events: none;
+    }
+
+    .pixel-title {
+      font-family: var(--font-pixel);
+      font-size: clamp(1.2rem, 4vw, 1.9rem);
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--berry);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 16px;
+      line-height: 1.6;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-soft) 0%, var(--berry) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(29, 53, 87, 0.24);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(201, 24, 74, 0.28); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--pink-3);
+    }
+
+    .btn-secondary:hover { background: var(--pink-1); transform: translateY(-2px); }
+
+    .btn-lavender {
+      background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+      color: var(--navy);
+      border-color: var(--blue-3);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+      color: var(--navy);
+      border-color: var(--pink-3);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(109, 46, 70, 0.3); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--burgundy);
+      border-color: var(--dusty-pink);
+    }
+
+    .btn-secondary:hover { background: var(--pink); transform: translateY(-2px); }
+
+    .btn-lavender {
+      background: var(--lavender);
+      color: var(--burgundy);
+      border-color: #cbb8e8;
+    }
+
+    .btn-blue {
+      background: var(--baby-blue);
+      color: #2f5568;
+      border-color: #a9d6ea;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Bear SVG Animation */
+    .bear-box {
+      display: flex;
+      justify-content: center;
+      margin: 12px auto 16px;
+    }
+
+    .bear-svg {
+      width: 110px;
+      height: 110px;
+      animation: bearBounce 2.2s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .bear-svg.jumping {
+      animation: bearJump 0.85s ease-in-out infinite;
+    }
+
+    @keyframes bearBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes bearJump {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      20% { transform: translateY(0) scale(1.08, 0.92); }
+      50% { transform: translateY(-24px) scale(0.95, 1.05); }
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(58, 28, 39, 0.58);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: var(--paper);
+      border: 2.5px solid var(--dusty-pink);
+      border-radius: 22px;
+      padding: 24px 22px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(58, 28, 39, 0.25);
+      text-align: center;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .level-tile {
+      border: 2px solid var(--dusty-pink);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--burgundy);
+      transition: all 0.2s ease;
+    }
+
+    .level-tile:hover:not(:disabled) {
+      background: var(--pink);
+      transform: translateY(-2px);
+    }
+
+    .level-tile:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Canvas Wrappers */
+    .game-canvas-wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 12px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--burgundy-light);
+      background: #fef6ee;
+      box-shadow: 0 10px 24px rgba(109, 46, 70, 0.14);
+      position: relative;
+    }
+
+    canvas.game-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+
+    .status-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    /* Touch D-Pad */
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 46px);
+      gap: 6px;
+      justify-content: center;
+      margin: 12px auto 4px;
+    }
+
+    .dpad-btn {
+      border: 2px solid var(--dusty-pink);
+      background: #fff;
+      color: var(--burgundy);
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      box-shadow: 0 4px 10px rgba(109, 46, 70, 0.08);
+    }
+
+    .dpad-btn:active {
+      background: var(--pink);
+      transform: scale(0.95);
+    }
+
+    .dpad-empty { visibility: hidden; }
+
+    /* Notice Banner */
+    .banner {
+      display: none;
+      margin: 14px auto;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      max-width: 520px;
+      animation: popIn 0.35s ease;
+    }
+
+    .banner.show { display: block; }
+    .banner.success { background: var(--blue-1); border: 1.5px solid var(--blue-3); color: var(--navy); }
+    .banner.warn { background: var(--pink-1); border: 1.5px solid var(--berry-soft); color: var(--berry); }
+    .banner.love { background: linear-gradient(135deg, var(--blue-1), var(--pink-1)); border: 1.5px solid var(--pink-3); color: var(--navy); }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff, var(--blue-1) 60%, var(--pink-1));
+      border: 2px solid var(--blue-3);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin: 14px auto;
+      max-width: 600px;
+    }
+
+    .quiz-q {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 3vw, 1.38rem);
+      color: var(--burgundy);
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--dusty-pink);
+      background: #fff;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover { background: var(--pink); }
+    .quiz-opt.correct { background: var(--burgundy); color: #fff; border-color: var(--burgundy); }
+
+    /* Level 4 Doors */
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 620px) {
+      .doors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .door-btn {
+      background: linear-gradient(135deg, var(--blue-2), var(--pink-2));
+      border: 2px solid var(--blue-3);
+      border-radius: 16px;
+      padding: 16px 10px;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 700;
+      transition: all 0.22s ease;
+    }
+
+    .door-btn.unlocked {
+      background: linear-gradient(135deg, var(--blue-1), #d9f2e6);
+      border-color: var(--navy-soft);
+    }
+
+    .door-btn.unlocked {
+      background: linear-gradient(180deg, #eaf7ee, #d6eef8);
+      border-color: #8fd1a6;
+    }
+
+    .door-btn:hover { transform: translateY(-3px); }
+
+    .puzzle-box {
+      background: #fffaf4;
+      border: 2px dashed var(--dusty-pink);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin: 14px auto;
+      max-width: 580px;
+      display: none;
+    }
+
+    .puzzle-box.active { display: block; animation: popIn 0.3s ease; }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .word-chip {
+      background: #fff;
+      border: 1.5px solid var(--burgundy-light);
+      color: var(--burgundy);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .word-slot {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--dusty-pink);
+      background: #fff;
+      padding: 8px 12px;
+      font-family: var(--font-serif);
+      color: var(--burgundy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 68px));
+      gap: 8px;
+      justify-content: center;
+      margin: 12px auto;
+    }
+
+    .mem-card {
+      height: 68px;
+      border-radius: 12px;
+      border: 2px solid var(--dusty-pink);
+      background: var(--burgundy-light);
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .mem-card.flipped, .mem-card.matched {
+      background: #fff;
+      color: var(--burgundy);
+      transform: scale(1.03);
+    }
+
+    .code-input {
+      width: 140px;
+      text-align: center;
+      font-family: var(--font-pixel);
+      font-size: 1.2rem;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--dusty-pink);
+      color: var(--burgundy);
+      letter-spacing: 0.2em;
+    }
+
+    /* Final Level Confession */
+    .castle-box {
+      padding: 20px 14px;
+      background: linear-gradient(135deg, rgba(189, 224, 254, 0.48), rgba(255, 200, 221, 0.52));
+      border-radius: 20px;
+      border: 2px solid var(--blue-3);
+      margin: 14px auto;
+      max-width: 600px;
+    }
+
+    .confess-letter {
+      display: none;
+      background: #fffdf9;
+      border: 1.5px solid var(--dusty-pink);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-top: 14px;
+      text-align: left;
+      box-shadow: 0 12px 26px rgba(109, 46, 70, 0.12);
+      animation: popIn 0.5s ease;
+    }
+
+    .confess-letter.open { display: block; }
+
+    .confess-letter p {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 10px;
+      color: #4d2c37;
+    }
+
+    .confess-question {
+      text-align: center;
+      font-family: var(--font-dancing);
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
+      color: var(--burgundy);
+      margin: 16px 0 14px;
+      line-height: 1.2;
+    }
+
+    .confess-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+      .confess-actions { grid-template-columns: 1fr; }
+    }
+
+    /* Bonus Level Tabs & Printables */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--dusty-pink);
+      background: #fff;
+      color: var(--burgundy);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    .gift-pane { display: none; }
+    .gift-pane.active { display: block; animation: popIn 0.35s ease; }
+
+    /* Printable Vintage Card */
+    .printable-card {
+      margin: 12px auto;
+      background:
+        radial-gradient(circle at top left, rgba(162, 210, 255, 0.48), transparent 48%),
+        radial-gradient(circle at bottom right, rgba(255, 175, 204, 0.52), transparent 48%),
+        linear-gradient(135deg, #f4faff 0%, #fff7fa 100%);
+      border: 2px solid var(--blue-3);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 16px 38px rgba(29, 53, 87, 0.16);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .printable-card.size-a5 {
+      width: min(100%, 400px);
+      aspect-ratio: 148 / 210;
+    }
+
+    .printable-card.size-a6 {
+      width: min(100%, 310px);
+      aspect-ratio: 105 / 148;
+      padding: 16px;
+    }
+
+    .card-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid var(--navy-soft);
+      outline: 1px dashed var(--pink-3);
+      outline-offset: -7px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.78);
+      text-align: center;
+    }
+
+    .card-text-display {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      white-space: pre-line;
+      color: #4f2c38;
+      padding: 6px;
+    }
+
+    .size-a6 .card-text-display {
+      font-size: 0.78rem;
+      line-height: 1.48;
+    }
+
+    .card-editor {
+      display: none;
+      max-width: 500px;
+      margin: 12px auto;
+      text-align: left;
+    }
+
+    .card-editor.show { display: block; }
+
+    .card-editor textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 12px;
+      border: 1.5px solid var(--dusty-pink);
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Printable Bouquet */
+    .printable-bouquet {
+      max-width: 440px;
+      margin: 10px auto;
+      background: linear-gradient(145deg, var(--blue-1), var(--pink-1));
+      border: 2px solid var(--blue-3);
+      border-radius: 16px;
+      padding: 22px 16px;
+      box-shadow: 0 14px 32px rgba(29, 53, 87, 0.14);
+    }
+
+    /* Printable Gift Coupons */
+    .printable-coupons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 600px;
+      margin: 12px auto;
+      padding: 12px;
+      background: linear-gradient(145deg, var(--blue-1), var(--pink-1));
+      border: 2px dashed var(--pink-3);
+      border-radius: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .printable-coupons { grid-template-columns: 1fr; }
+    }
+
+    .coupon {
+      background: #fff;
+      border: 2px dashed var(--burgundy-light);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      position: relative;
+    }
+
+    .coupon h4 {
+      font-family: var(--font-serif);
+      color: var(--burgundy);
+      font-size: 1.05rem;
+      margin: 4px 0;
+    }
+
+    .coupon p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .coupon small {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-script);
+      font-size: 1.05rem;
+      color: var(--burgundy-light);
+    }
+
+    /* Floating toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--burgundy);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 95;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================
+       MEDIA PRINT — PRINT ONLY SELECTED ITEM
+       ========================================= */
+    @media print {
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #ambient-layer, #confetti-canvas, .hud-bar, .no-print, .modal-overlay, .toast {
+        display: none !important;
+      }
+
+      .app-shell {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+
+      .screen:not(#screen-bonus) {
+        display: none !important;
+      }
+
+      #screen-bonus .panel {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      #screen-bonus .panel::after {
+        display: none !important;
+      }
+
+      body.print-card #pane-bouquet,
+      body.print-card #pane-coupons { display: none !important; }
+      body.print-card #pane-card { display: block !important; }
+
+      body.print-bouquet #pane-card,
+      body.print-bouquet #pane-coupons { display: none !important; }
+      body.print-bouquet #pane-bouquet { display: block !important; }
+
+      body.print-coupons #pane-card,
+      body.print-coupons #pane-bouquet { display: none !important; }
+      body.print-coupons #pane-coupons { display: block !important; }
+
+      .printable-card {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+      }
+
+      .printable-card.size-a5 {
+        width: 148mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+      }
+
+      .printable-card.size-a6 {
+        width: 105mm !important;
+        height: 148mm !important;
+        max-width: none !important;
+      }
+
+      .printable-bouquet, .printable-coupons {
+        box-shadow: none !important;
+        margin: 12mm auto !important;
+      }
+    }
+  </style>
+  <style id="dynamic-page-size">@page { size: A5 portrait; margin: 0; }</style>
+</head>
+<body class="print-card">
+  <!-- Ambient Floating Layer -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed HUD Bar -->
+  <header class="hud-bar no-print">
+    <div class="hud-stats">
+      <span class="hud-pill" title="Score">⭐ <span id="hud-score">0</span></span>
+      <span class="hud-pill" title="Love Points">💖 <span id="hud-love">0</span> LP</span>
+      <span class="hud-pill" title="Hearts">❤️ <span id="hud-hearts">0</span></span>
+      <span class="hud-pill" title="Health" id="hud-health">❤️❤️❤️</span>
+    </div>
+    <div class="hud-controls">
+      <button id="btn-pause" class="icon-btn" type="button" title="Pause / Resume">⏸ Pause</button>
+      <button id="btn-music" class="icon-btn" type="button" title="Toggle Music">♪ Music</button>
+      <button id="btn-restart" class="icon-btn" type="button" title="Restart Game">↻</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- =====================================
+         STAGE 1: MAIN MENU
+         ===================================== -->
+    <section id="screen-menu" class="screen active">
+      <div class="panel">
+        <span class="eyebrow">A Romantic Adventure Game — Exclusively Made by Ali</span>
+        <h1 class="pixel-title">HELLO, SEAN! ♡</h1>
+        <p class="subtitle"><strong>Welcome to a little adventure made just for you.</strong></p>
+        <p class="subtitle">Your mission is simple: Complete the journey, collect the hearts, and discover the secret waiting at the end.</p>
+
+        <div class="bear-box">
+          <svg class="bear-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Cute pixel bear mascot">
+            <circle cx="34" cy="30" r="14" fill="#c9936c" />
+            <circle cx="34" cy="30" r="8" fill="#f4d1d5" />
+            <circle cx="86" cy="30" r="14" fill="#c9936c" />
+            <circle cx="86" cy="30" r="8" fill="#f4d1d5" />
+            <ellipse cx="60" cy="84" rx="26" ry="24" fill="#c9936c" />
+            <ellipse cx="60" cy="85" rx="16" ry="15" fill="#f5e1d3" />
+            <ellipse cx="30" cy="74" rx="9" ry="15" transform="rotate(-30 30 74)" fill="#c9936c" />
+            <ellipse cx="90" cy="74" rx="9" ry="15" transform="rotate(30 90 74)" fill="#c9936c" />
+            <circle cx="60" cy="48" r="28" fill="#d39e77" />
+            <ellipse cx="42" cy="54" rx="6" ry="4" fill="#e8b4b8" opacity="0.85" />
+            <ellipse cx="78" cy="54" rx="6" ry="4" fill="#e8b4b8" opacity="0.85" />
+            <ellipse cx="60" cy="56" rx="11" ry="8.5" fill="#f7e5d8" />
+            <circle cx="50" cy="46" r="3.4" fill="#4a2a35" />
+            <circle cx="70" cy="46" r="3.4" fill="#4a2a35" />
+            <ellipse cx="60" cy="53.5" rx="3.8" ry="2.6" fill="#6d2e46" />
+            <path d="M55 58 Q60 62 65 58" stroke="#6d2e46" stroke-width="2" fill="none" stroke-linecap="round" />
+            <path d="M60 80 C58 76, 52 77, 52 82 C52 86, 60 91, 60 91 C60 91, 68 86, 68 82 C68 77, 62 76, 60 80 Z" fill="#8f405c" />
+          </svg>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-start-game" class="btn btn-primary" type="button">START GAME ▶</button>
+          <button id="btn-level-select" class="btn btn-lavender" type="button">Level Select</button>
+          <button id="btn-how-to-play" class="btn btn-blue" type="button">How to Play</button>
+          <button id="btn-credits" class="btn btn-secondary" type="button">Game Credits</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 2: LEVEL 1 — THE BEGINNING
+         ===================================== -->
+    <section id="screen-lvl1" class="screen">
+      <div class="panel">
+        <span class="eyebrow">Level 1 — The Beginning</span>
+        <h2 class="pixel-title">Collect 5 Hearts!</h2>
+        <p class="subtitle">Move Sean with <strong>WASD / Arrow Keys</strong> or the touch pad below. Avoid the cute slimes and enter the door once all 5 hearts are collected.</p>
+
+        <div class="status-strip">
+          <span class="hud-pill">Hearts: <span id="l1-hearts">0</span>/5</span>
+          <span class="hud-pill">Coins: <span id="l1-coins">0</span></span>
+          <span class="hud-pill" id="l1-door-status">Door: Locked 🔒</span>
+        </div>
+
+        <div class="game-canvas-wrap">
+          <canvas id="canvas-lvl1" class="game-canvas" width="560" height="320"></canvas>
+        </div>
+
+        <!-- Touch D-Pad -->
+        <div class="dpad" aria-label="Touch controls">
+          <span class="dpad-empty"></span>
+          <button class="dpad-btn" data-dir="up" type="button">▲</button>
+          <span class="dpad-empty"></span>
+          <button class="dpad-btn" data-dir="left" type="button">◀</button>
+          <button class="dpad-btn" data-dir="down" type="button">▼</button>
+          <button class="dpad-btn" data-dir="right" type="button">▶</button>
+        </div>
+
+        <div id="l1-banner" class="banner"></div>
+        <div class="btn-row">
+          <button id="l1-retry-btn" class="btn btn-secondary" type="button" style="display:none;">Try Again</button>
+          <button id="l1-next-btn" class="btn btn-primary" type="button" style="display:none;">Go to Level 2 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 3: LEVEL 2 — THE QUIZ OF FEELINGS
+         ===================================== -->
+    <section id="screen-lvl2" class="screen">
+      <div class="panel">
+        <span class="eyebrow">Level 2 — The Quiz of Feelings</span>
+        <h2 class="pixel-title">Love Quiz</h2>
+        <p class="subtitle">Each right answer gives <strong>+20 Love Points</strong>!</p>
+
+        <div class="quiz-card">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:8px;" id="q-counter">Question 1 of 5</div>
+          <div class="quiz-q" id="q-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div id="q-feedback" class="banner"></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="l2-next-q" class="btn btn-secondary" type="button" style="display:none;">Next Question →</button>
+          <button id="l2-finish" class="btn btn-primary" type="button" style="display:none;">Go to Level 3 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 4: LEVEL 3 — THE HEART COLLECTOR
+         ===================================== -->
+    <section id="screen-lvl3" class="screen">
+      <div class="panel">
+        <span class="eyebrow">Level 3 — The Heart Collector</span>
+        <h2 class="pixel-title">Catch 10 Hearts!</h2>
+        <p class="subtitle">Move the basket with <strong>Left/Right Arrows</strong>, <strong>mouse</strong>, or <strong>touch drag</strong>. Avoid rainclouds & rocks before the 30s timer runs out!</p>
+
+        <div class="status-strip">
+          <span class="hud-pill">Caught: <span id="l3-caught">0</span>/10</span>
+          <span class="hud-pill">Timer: <span id="l3-timer">30</span>s</span>
+        </div>
+
+        <div class="game-canvas-wrap">
+          <canvas id="canvas-lvl3" class="game-canvas" width="560" height="320"></canvas>
+        </div>
+
+        <div id="l3-banner" class="banner"></div>
+        <div class="btn-row">
+          <button id="l3-start-btn" class="btn btn-primary" type="button">Start Round</button>
+          <button id="l3-retry-btn" class="btn btn-secondary" type="button" style="display:none;">TRY AGAIN</button>
+          <button id="l3-next-btn" class="btn btn-primary" type="button" style="display:none;">Go to Level 4 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 5: LEVEL 4 — SECRET MEMORY CASTLE
+         ===================================== -->
+    <section id="screen-lvl4" class="screen">
+      <div class="panel">
+        <span class="eyebrow">Level 4 — The Secret Memory Castle</span>
+        <h2 class="pixel-title">Unlock All 4 Doors</h2>
+        <p class="subtitle">Solve each door's puzzle to reveal a sweet note from Ali and open the castle gate.</p>
+
+        <div class="doors-grid">
+          <button class="door-btn" data-door="1" type="button">🚪 Door 1<br><small id="d1-status">Locked</small></button>
+          <button class="door-btn" data-door="2" type="button">🚪 Door 2<br><small id="d2-status">Locked</small></button>
+          <button class="door-btn" data-door="3" type="button">🚪 Door 3<br><small id="d3-status">Locked</small></button>
+          <button class="door-btn" data-door="4" type="button">🚪 Door 4<br><small id="d4-status">Locked</small></button>
+        </div>
+
+        <!-- Door 1: Unscramble -->
+        <div id="puzzle-1" class="puzzle-box active">
+          <h3 style="font-family:var(--font-serif); color:var(--burgundy); margin-bottom:8px;">Door 1: Unscramble the Sentence</h3>
+          <div class="word-slot" id="scramble-slot">Tap words in order below...</div>
+          <div class="word-bank" id="scramble-bank"></div>
+          <div class="btn-row">
+            <button id="scramble-reset" class="btn btn-secondary" type="button">Reset</button>
+            <button id="scramble-check" class="btn btn-primary" type="button">Unlock Door 1</button>
+          </div>
+          <div id="p1-msg" class="banner"></div>
+        </div>
+
+        <!-- Door 2: Emoji Guess -->
+        <div id="puzzle-2" class="puzzle-box">
+          <h3 style="font-family:var(--font-serif); color:var(--burgundy); margin-bottom:8px;">Door 2: Guess the Emoji Phrase</h3>
+          <div style="font-size:2.3rem; margin:10px 0;">💌 + 😊 + ❤️</div>
+          <div class="quiz-options">
+            <button class="quiz-opt emoji-opt" data-ok="false" type="button">Order a pizza tonight</button>
+            <button class="quiz-opt emoji-opt" data-ok="true" type="button">A love note that makes you smile</button>
+            <button class="quiz-opt emoji-opt" data-ok="false" type="button">Time to go to sleep</button>
+            <button class="quiz-opt emoji-opt" data-ok="false" type="button">Lost my umbrella again</button>
+          </div>
+          <div id="p2-msg" class="banner"></div>
+        </div>
+
+        <!-- Door 3: Memory Match -->
+        <div id="puzzle-3" class="puzzle-box">
+          <h3 style="font-family:var(--font-serif); color:var(--burgundy); margin-bottom:8px;">Door 3: Match the Pairs</h3>
+          <div class="memory-grid" id="memory-grid"></div>
+          <div id="p3-msg" class="banner"></div>
+        </div>
+
+        <!-- Door 4: Secret Code -->
+        <div id="puzzle-4" class="puzzle-box">
+          <h3 style="font-family:var(--font-serif); color:var(--burgundy); margin-bottom:8px;">Door 4: Secret Number Code</h3>
+          <p class="subtitle" style="margin-bottom:10px;">Clue: <strong>"I (1) • L O V E (4) • U (1) • ♡ (3)"</strong> → Enter <strong>1413</strong></p>
+          <input id="secret-code-input" class="code-input" type="text" maxlength="4" placeholder="____" />
+          <div class="btn-row">
+            <button id="code-check-btn" class="btn btn-primary" type="button">Unlock Door 4</button>
+          </div>
+          <div id="p4-msg" class="banner"></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="l4-next-btn" class="btn btn-primary" type="button" style="display:none;">Enter the Final Castle →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 6: FINAL LEVEL — CONFESSION
+         ===================================== -->
+    <section id="screen-final" class="screen">
+      <div class="panel">
+        <span class="eyebrow">Final Level — The Message from Ali</span>
+        <h2 class="pixel-title">CONGRATULATIONS, SEAN!</h2>
+        <p class="subtitle">You've completed the journey. But there's one final mission waiting for you.</p>
+
+        <div class="castle-box">
+          <div style="font-size:3rem;">🏰</div>
+          <button id="open-final-envelope" class="btn btn-primary" type="button" style="margin-top:8px;">
+            Open Secret Envelope 💌
+          </button>
+
+          <div id="final-letter" class="confess-letter">
+            <p>Dear Sean,</p>
+            <p>I made this little game just for you. Maybe it's a little silly, but I wanted to do something different, something that could make you smile.</p>
+            <p>Throughout this journey, there was one thing I wanted you to discover.</p>
+            <p><strong>You are someone special to me.</strong></p>
+            <p>And now, I have one little question...</p>
+
+            <div class="confess-question">WOULD YOU LIKE TO BE SOMEONE SPECIAL TO ALI? ♡</div>
+
+            <div class="confess-actions">
+              <button id="btn-confess-yes" class="btn btn-primary" type="button">YES, ABSOLUTELY! ❤️</button>
+              <button id="btn-confess-maybe" class="btn btn-secondary" type="button">MAYBE, I NEED TIME.</button>
+            </div>
+          </div>
+
+          <div id="outcome-yes" class="banner love">
+            <div class="bear-box" style="margin:6px auto;">
+              <svg class="bear-svg jumping" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="34" cy="30" r="14" fill="#c9936c" /><circle cx="34" cy="30" r="8" fill="#f4d1d5" />
+                <circle cx="86" cy="30" r="14" fill="#c9936c" /><circle cx="86" cy="30" r="8" fill="#f4d1d5" />
+                <ellipse cx="60" cy="84" rx="26" ry="24" fill="#c9936c" /><ellipse cx="60" cy="85" rx="16" ry="15" fill="#f5e1d3" />
+                <ellipse cx="30" cy="70" rx="9" ry="15" transform="rotate(-38 30 70)" fill="#c9936c" />
+                <ellipse cx="90" cy="70" rx="9" ry="15" transform="rotate(38 90 70)" fill="#c9936c" />
+                <circle cx="60" cy="48" r="28" fill="#d39e77" />
+                <ellipse cx="42" cy="54" rx="6" ry="4" fill="#e8b4b8" /><ellipse cx="78" cy="54" rx="6" ry="4" fill="#e8b4b8" />
+                <ellipse cx="60" cy="56" rx="11" ry="8.5" fill="#f7e5d8" />
+                <circle cx="50" cy="46" r="3.4" fill="#4a2a35" /><circle cx="70" cy="46" r="3.4" fill="#4a2a35" />
+                <ellipse cx="60" cy="53.5" rx="3.8" ry="2.6" fill="#6d2e46" />
+                <path d="M55 58 Q60 63 65 58" stroke="#6d2e46" stroke-width="2" fill="none" stroke-linecap="round" />
+                <path d="M60 80 C58 76, 52 77, 52 82 C52 86, 60 91, 60 91 C60 91, 68 86, 68 82 C68 77, 62 76, 60 80 Z" fill="#8f405c" />
+              </svg>
+            </div>
+            <div style="font-family:var(--font-pixel); font-size:1rem;">MISSION COMPLETED!</div>
+            <div style="margin:6px 0;"><strong>SEAN JUST UNLOCKED ALI'S HAPPY ENDING!</strong></div>
+            <div style="font-weight:500;">Thank you for making this little adventure even more special. ♡</div>
+          </div>
+
+          <div id="outcome-maybe" class="banner love">
+            <div>That's completely okay! Every story deserves its own time. Thank you for playing, Sean. ♡</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="to-thankyou-btn" class="btn btn-primary" type="button" style="display:none;">Read Ali's Thank You Note 💌</button>
+          <button id="to-hopes-btn" class="btn btn-lavender" type="button" style="display:none;">Read Ali's Hopes for You 🌙</button>
+          <button id="to-bonus-btn" class="btn btn-primary" type="button" style="display:none;">Open Your Printable Gifts 🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 6B: DEDICATED THANK YOU PAGE
+         ===================================== -->
+    <section id="screen-thankyou" class="screen">
+      <div class="panel">
+        <span class="eyebrow">Thank You, Sean ♡</span>
+        <h2 class="pixel-title">You Made Ali's Day!</h2>
+        <div class="bear-box">
+          <svg class="bear-svg jumping" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Happy jumping bear">
+            <circle cx="34" cy="30" r="14" fill="#a2d2ff" /><circle cx="34" cy="30" r="8" fill="#ffc8dd" />
+            <circle cx="86" cy="30" r="14" fill="#a2d2ff" /><circle cx="86" cy="30" r="8" fill="#ffc8dd" />
+            <ellipse cx="60" cy="84" rx="26" ry="24" fill="#a2d2ff" /><ellipse cx="60" cy="85" rx="16" ry="15" fill="#fff" />
+            <circle cx="60" cy="48" r="28" fill="#bde0fe" />
+            <ellipse cx="42" cy="54" rx="6" ry="4" fill="#ffafcc" /><ellipse cx="78" cy="54" rx="6" ry="4" fill="#ffafcc" />
+            <ellipse cx="60" cy="56" rx="11" ry="8.5" fill="#fff" />
+            <circle cx="50" cy="46" r="3.4" fill="#1d3557" /><circle cx="70" cy="46" r="3.4" fill="#1d3557" />
+            <ellipse cx="60" cy="53.5" rx="3.8" ry="2.6" fill="#c9184a" />
+            <path d="M55 58 Q60 63 65 58" stroke="#c9184a" stroke-width="2" fill="none" stroke-linecap="round" />
+            <path d="M60 80 C58 76, 52 77, 52 82 C52 86, 60 91, 60 91 C60 91, 68 86, 68 82 C68 77, 62 76, 60 80 Z" fill="#c9184a" />
+          </svg>
+        </div>
+        <div class="quiz-card" style="text-align:left;">
+          <p style="font-family:var(--font-serif); font-size:1.05rem; line-height:1.8; color:var(--navy); margin-bottom:10px;">
+            Dear Sean,
+          </p>
+          <p style="font-family:var(--font-serif); font-size:1rem; line-height:1.8; color:var(--navy); margin-bottom:10px;">
+            Thank you so much for saying yes and for playing all the way through this little adventure. You truly made Ali smile bigger than you know!
+          </p>
+          <p style="font-family:var(--font-serif); font-size:1rem; line-height:1.8; color:var(--navy);">
+            Here's to sweet conversations, new memories, and every happy chapter ahead of us.
+          </p>
+          <div style="font-family:var(--font-script); font-size:1.6rem; color:var(--berry); text-align:right; margin-top:12px;">
+            — With all my gratitude, Ali ♡
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="thankyou-to-bonus" class="btn btn-primary" type="button">Open Your Printable Gifts 🎁</button>
+          <button class="btn btn-secondary" type="button" onclick="document.getElementById('back-to-menu-btn').click()">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 6C: DEDICATED HOPES PAGE
+         ===================================== -->
+    <section id="screen-hopes" class="screen">
+      <div class="panel">
+        <span class="eyebrow">A Gentle Wish for You</span>
+        <h2 class="pixel-title">Hopes for Sean 🌙</h2>
+        <div class="quiz-card" style="text-align:left;">
+          <p style="font-family:var(--font-serif); font-size:1.05rem; line-height:1.8; color:var(--navy); margin-bottom:10px;">
+            Dear Sean,
+          </p>
+          <p style="font-family:var(--font-serif); font-size:1rem; line-height:1.8; color:var(--navy); margin-bottom:10px;">
+            Thank you for being honest and for taking the time to play this little game. There is zero pressure and no rush—every story deserves its own pace.
+          </p>
+          <p style="font-family:var(--font-serif); font-size:1rem; line-height:1.8; color:var(--navy);">
+            Whatever the future holds, I genuinely hope your days are filled with soft skies, warm laughter, good health, and people who appreciate you as much as you deserve.
+          </p>
+          <div style="font-family:var(--font-script); font-size:1.6rem; color:var(--navy-soft); text-align:right; margin-top:12px;">
+            — Always wishing you well, Ali ♡
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="hopes-replay-btn" class="btn btn-lavender" type="button">Replay Game ↻</button>
+          <button class="btn btn-secondary" type="button" onclick="document.getElementById('back-to-menu-btn').click()">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         STAGE 7: BONUS LEVEL — PRINTABLE GIFTS
+         ===================================== -->
+    <section id="screen-bonus" class="screen">
+      <div class="panel">
+        <div class="no-print">
+          <span class="eyebrow">Bonus Level — Congratulations Ali & Sean!</span>
+          <h2 class="pixel-title">The Little Gift ♡</h2>
+          <p class="subtitle">Choose a keepsake below to preview, customize, and print cleanly.</p>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="card" type="button">💌 Vintage Card</button>
+            <button class="tab-btn" data-tab="bouquet" type="button">💐 Flower Bouquet</button>
+            <button class="tab-btn" data-tab="coupons" type="button">🎟️ Gift Coupons</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: VINTAGE CARD -->
+        <div id="pane-card" class="gift-pane active">
+          <div class="btn-row no-print" style="margin-bottom:10px;">
+            <button class="icon-btn active" id="size-a5-btn" type="button">A5 (148×210mm)</button>
+            <button class="icon-btn" id="size-a6-btn" type="button">A6 (105×148mm)</button>
+            <button class="icon-btn" id="toggle-editor-btn" type="button">Edit Text</button>
+            <button class="btn btn-primary" id="print-card-btn" type="button">PRINT CARD 🖨️</button>
+          </div>
+
+          <div id="card-editor" class="card-editor no-print">
+            <textarea id="card-input">Congratulations on completing this little adventure!
+
+But the best part isn't winning the game.
+It's having someone like you to dedicate this little game to.</textarea>
+          </div>
+
+          <div id="printable-card" class="printable-card size-a5">
+            <div class="card-frame">
+              <div>
+                <div style="font-size:1.3rem;">🎀</div>
+                <div style="font-family:var(--font-serif); font-size:0.8rem; letter-spacing:0.14em; color:var(--burgundy-light);">TO MY FAVORITE PLAYER,</div>
+                <div style="font-family:var(--font-dancing); font-size:2.3rem; color:var(--burgundy);">SEAN ♡</div>
+              </div>
+              <div id="card-text-display" class="card-text-display">Congratulations on completing this little adventure!
+
+But the best part isn't winning the game.
+It's having someone like you to dedicate this little game to.</div>
+              <div style="font-family:var(--font-script); font-size:1.55rem; color:var(--burgundy);">With love,<br>ALI.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PRINTABLE SVG FLOWER BOUQUET -->
+        <div id="pane-bouquet" class="gift-pane">
+          <div class="btn-row no-print" style="margin-bottom:10px;">
+            <button class="btn btn-primary" id="print-bouquet-btn" type="button">PRINT BOUQUET 🖨️</button>
+          </div>
+          <div class="printable-bouquet">
+            <h3 style="font-family:var(--font-dancing); font-size:2.1rem; color:var(--burgundy); margin-bottom:6px;">A Bouquet for Sean ♡</h3>
+            <svg viewBox="0 0 260 280" width="240" height="260" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrated flower bouquet">
+              <!-- Wrapping Paper -->
+              <polygon points="130,255 58,125 202,125" fill="#f7e3d4" stroke="#c9a27e" stroke-width="2" />
+              <polygon points="130,255 78,132 182,132" fill="#fffaf3" stroke="#e8b4b8" stroke-width="1.5" />
+              <!-- Stems -->
+              <path d="M130 220 L85 95 M130 220 L130 75 M130 220 L175 95 M130 220 L105 110 M130 220 L155 110" stroke="#7ea172" stroke-width="4" stroke-linecap="round" />
+              <!-- Leaves -->
+              <ellipse cx="92" cy="128" rx="14" ry="7" transform="rotate(-35 92 128)" fill="#9fc093" />
+              <ellipse cx="168" cy="128" rx="14" ry="7" transform="rotate(35 168 128)" fill="#9fc093" />
+              <!-- Roses & Tulips -->
+              <g transform="translate(85,88)">
+                <circle cx="0" cy="0" r="18" fill="#f2b5c2" />
+                <circle cx="0" cy="0" r="10" fill="#d98fa0" />
+                <circle cx="0" cy="0" r="4" fill="#8f405c" />
+              </g>
+              <g transform="translate(130,68)">
+                <circle cx="0" cy="0" r="22" fill="#e8b4b8" />
+                <circle cx="0" cy="0" r="12" fill="#c96f88" />
+                <circle cx="0" cy="0" r="5" fill="#6d2e46" />
+              </g>
+              <g transform="translate(175,88)">
+                <circle cx="0" cy="0" r="18" fill="#e6dcf5" />
+                <circle cx="0" cy="0" r="10" fill="#b79dd6" />
+                <circle cx="0" cy="0" r="4" fill="#6d2e46" />
+              </g>
+              <g transform="translate(105,108)">
+                <circle cx="0" cy="0" r="15" fill="#fae6e8" />
+                <circle cx="0" cy="0" r="7" fill="#d98fa0" />
+              </g>
+              <g transform="translate(155,108)">
+                <circle cx="0" cy="0" r="15" fill="#d6eef8" />
+                <circle cx="0" cy="0" r="7" fill="#7daec4" />
+              </g>
+              <!-- Ribbon Bow -->
+              <path d="M130 205 C106 188, 96 208, 130 212 C164 208, 154 188, 130 205 Z" fill="#8f405c" />
+              <circle cx="130" cy="208" r="5" fill="#6d2e46" />
+              <path d="M126 212 L114 242 M134 212 L146 242" stroke="#8f405c" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <p style="font-family:var(--font-serif); color:var(--burgundy); font-style:italic; margin-top:6px;">
+              "Fresh forever, just like Ali's appreciation for you, Sean."
+            </p>
+            <div style="font-family:var(--font-script); font-size:1.35rem; color:var(--burgundy-light); margin-top:6px;">— With love, Ali ♡</div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PRINTABLE GIFT COUPONS -->
+        <div id="pane-coupons" class="gift-pane">
+          <div class="btn-row no-print" style="margin-bottom:10px;">
+            <button class="btn btn-primary" id="print-coupons-btn" type="button">PRINT COUPONS 🖨️</button>
+          </div>
+          <div class="printable-coupons">
+            <div class="coupon">
+              <div style="font-size:1.8rem;">☕</div>
+              <h4>Coffee Date</h4>
+              <p>Redeemable for one cozy coffee or milk tea date, on Ali!</p>
+              <small>For Sean ♡</small>
+            </div>
+            <div class="coupon">
+              <div style="font-size:1.8rem;">🎬</div>
+              <h4>Movie Night</h4>
+              <p>Your pick of movie + snacks + zero interruptions.</p>
+              <small>For Sean ♡</small>
+            </div>
+            <div class="coupon">
+              <div style="font-size:1.8rem;">🌙</div>
+              <h4>Long Walk</h4>
+              <p>An evening stroll talking about everything and nothing.</p>
+              <small>For Sean ♡</small>
+            </div>
+            <div class="coupon">
+              <div style="font-size:1.8rem;">🤗</div>
+              <h4>Free Hug</h4>
+              <p>Unlimited redemptions whenever you need one.</p>
+              <small>For Sean ♡</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row no-print" style="margin-top:20px;">
+          <button id="back-to-menu-btn" class="btn btn-secondary" type="button">Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALS -->
+  <div id="modal-how" class="modal-overlay">
+    <div class="modal-card">
+      <h3 class="pixel-title" style="font-size:1.2rem;">How to Play</h3>
+      <p class="subtitle" style="text-align:left; font-size:0.9rem;">
+        • <strong>Level 1:</strong> Move Sean with WASD / Arrow Keys / Touch D-Pad. Collect 5 hearts to unlock the door.<br>
+        • <strong>Level 2:</strong> Answer 5 sweet questions (+20 Love Points each).<br>
+        • <strong>Level 3:</strong> Move the basket to catch 10 falling hearts in 30 seconds.<br>
+        • <strong>Level 4:</strong> Solve 4 castle door puzzles.<br>
+        • <strong>Final Level:</strong> Open Ali's letter and choose your answer.<br>
+        • <strong>Bonus Level:</strong> Print your card, flower bouquet & coupons!
+      </p>
+      <button class="btn btn-primary modal-close" type="button">Got it!</button>
+    </div>
+  </div>
+
+  <div id="modal-credits" class="modal-overlay">
+    <div class="modal-card">
+      <h3 class="pixel-title" style="font-size:1.2rem;">Game Credits</h3>
+      <p style="font-family:var(--font-script); font-size:1.7rem; color:var(--burgundy); margin:16px 0;">
+        "Created with love by Ali, exclusively for Sean."
+      </p>
+      <button class="btn btn-primary modal-close" type="button">Close ♡</button>
+    </div>
+  </div>
+
+  <div id="modal-levels" class="modal-overlay">
+    <div class="modal-card">
+      <h3 class="pixel-title" style="font-size:1.2rem;">Level Select</h3>
+      <div class="level-grid" id="level-grid"></div>
+      <button class="btn btn-secondary modal-close" type="button">Close</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================
+         1. STATE & LOCALSTORAGE
+         ========================================= */
+      const SAVE_KEY = "ali_sean_journey_v1";
+      const defaultState = {
+        score: 0,
+        lovePoints: 0,
+        hearts: 0,
+        health: 3,
+        unlockedLevel: 1, // 1..6 (6 = bonus)
+        confessionState: null, // null | 'accepted' | 'declined'
+        currentScreen: "screen-menu"
+      };
+
+      let state = loadState();
+      let isPaused = false;
+      let musicPlaying = false;
+      let audioCtx = null;
+      let musicTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) return { ...defaultState, ...JSON.parse(raw) };
+        } catch (e) {}
+        return { ...defaultState };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function updateHUD() {
+        document.getElementById("hud-score").textContent = state.score;
+        document.getElementById("hud-love").textContent = state.lovePoints;
+        document.getElementById("hud-hearts").textContent = state.hearts;
+        document.getElementById("hud-health").textContent =
+          state.health > 0 ? "❤️".repeat(state.health) : "💔";
+        saveState();
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1800);
+      }
+
+      function showScreen(id) {
+        // Guard: strictly block access to the Gift / Bonus Level unless accepted
+        if (id === "screen-bonus" && state.confessionState !== "accepted") {
+          id = state.confessionState === "declined" ? "screen-hopes" : "screen-menu";
+          showToast("Gifts are only unlocked after completing the happy ending. ♡");
+        }
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+        const target = document.getElementById(id);
+        if (target) {
+          target.classList.add("active");
+          state.currentScreen = id;
+          saveState();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        if (id === "screen-lvl1") initLevel1();
+        if (id === "screen-lvl2") initLevel2();
+        if (id === "screen-lvl3") prepareLevel3();
+      }
+
+      updateHUD();
+
+      /* =========================================
+         2. AUDIO (WEB AUDIO API)
+         ========================================= */
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      }
+
+      function playTone(freq, dur = 0.14, type = "sine", vol = 0.05) {
+        try {
+          ensureAudio();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur + 0.02);
+        } catch (e) {}
+      }
+
+      const melody = [523.25, 659.25, 783.99, 659.25, 440, 523.25, 659.25, 523.25, 392, 493.88, 587.33, 493.88];
+      let noteIdx = 0;
+
+      document.getElementById("btn-music").addEventListener("click", (e) => {
+        ensureAudio();
+        musicPlaying = !musicPlaying;
+        e.currentTarget.classList.toggle("active", musicPlaying);
+        e.currentTarget.textContent = musicPlaying ? "❚❚ Music" : "♪ Music";
+        if (musicPlaying) {
+          playTone(melody[noteIdx++ % melody.length], 0.9, "sine", 0.035);
+          musicTimer = setInterval(() => {
+            if (!isPaused) playTone(melody[noteIdx++ % melody.length], 0.9, "sine", 0.035);
+          }, 680);
+        } else {
+          clearInterval(musicTimer);
+        }
+      });
+
+      document.getElementById("btn-pause").addEventListener("click", (e) => {
+        isPaused = !isPaused;
+        e.currentTarget.classList.toggle("active", isPaused);
+        e.currentTarget.textContent = isPaused ? "▶ Resume" : "⏸ Pause";
+        showToast(isPaused ? "Game Paused" : "Resumed!");
+      });
+
+      document.getElementById("btn-restart").addEventListener("click", () => {
+        state = { ...defaultState };
+        updateHUD();
+        showScreen("screen-menu");
+        showToast("Game restarted!");
+      });
+
+      /* =========================================
+         3. AMBIENT PARTICLES & MODALS
+         ========================================= */
+      const ambientLayer = document.getElementById("ambient-layer");
+      const glyphs = ["♡", "✦", "☁", "❀", "♥"];
+      const colors = ["#a2d2ff", "#ffafcc", "#bde0fe", "#ffc8dd", "#3a5a8c"];
+
+      function spawnAmbient() {
+        const el = document.createElement("span");
+        el.className = "ambient-item";
+        el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = 14 + Math.random() * 18 + "px";
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = 11 + Math.random() * 9 + "s";
+        ambientLayer.appendChild(el);
+        setTimeout(() => el.remove(), 21000);
+      }
+      for (let i = 0; i < 12; i++) setTimeout(spawnAmbient, i * 400);
+      setInterval(spawnAmbient, 1600);
+
+      document.getElementById("btn-start-game").addEventListener("click", () => {
+        playTone(660, 0.15);
+        showScreen("screen-lvl1");
+      });
+      document.getElementById("btn-how-to-play").addEventListener("click", () => {
+        document.getElementById("modal-how").classList.add("open");
+      });
+      document.getElementById("btn-credits").addEventListener("click", () => {
+        document.getElementById("modal-credits").classList.add("open");
+      });
+      document.getElementById("btn-level-select").addEventListener("click", () => {
+        const grid = document.getElementById("level-grid");
+        grid.innerHTML = "";
+        const levels = [
+          { n: 1, label: "Level 1: The Beginning", id: "screen-lvl1" },
+          { n: 2, label: "Level 2: Love Quiz", id: "screen-lvl2" },
+          { n: 3, label: "Level 3: Heart Collector", id: "screen-lvl3" },
+          { n: 4, label: "Level 4: Memory Castle", id: "screen-lvl4" },
+          { n: 5, label: "Final: Ali's Message", id: "screen-final" },
+          { n: 6, label: "Bonus: Printable Gifts", id: "screen-bonus" }
+        ];
+        levels.forEach((lv) => {
+          const btn = document.createElement("button");
+          btn.className = "level-tile";
+          btn.textContent = lv.label;
+          if (lv.id === "screen-bonus") {
+            btn.disabled = state.confessionState !== "accepted";
+            if (btn.disabled) {
+              btn.textContent = "🔒 Bonus: Printable Gifts";
+            }
+          } else {
+            btn.disabled = lv.n > state.unlockedLevel;
+          }
+          btn.addEventListener("click", () => {
+            document.getElementById("modal-levels").classList.remove("open");
+            showScreen(lv.id);
+          });
+          grid.appendChild(btn);
+        });
+        document.getElementById("modal-levels").classList.add("open");
+      });
+
+      document.querySelectorAll(".modal-close").forEach((b) => {
+        b.addEventListener("click", () => {
+          b.closest(".modal-overlay").classList.remove("open");
+        });
+      });
+
+      /* =========================================
+         4. LEVEL 1 — 2D CANVAS ADVENTURE
+         ========================================= */
+      const c1 = document.getElementById("canvas-lvl1");
+      const ctx1 = c1.getContext("2d");
+      let l1Anim = null;
+      let keys = {};
+      let l1 = null;
+
+      function initLevel1() {
+        keys = {};
+        state.health = Math.max(state.health, 3);
+        updateHUD();
+        document.getElementById("l1-banner").className = "banner";
+        document.getElementById("l1-retry-btn").style.display = "none";
+        document.getElementById("l1-next-btn").style.display = "none";
+
+        l1 = {
+          over: false,
+          won: false,
+          player: { x: 40, y: 150, size: 22, speed: 3.1, invuln: 0 },
+          door: { x: 500, y: 132, w: 38, h: 54 },
+          hearts: [
+            { x: 130, y: 65, taken: false },
+            { x: 240, y: 245, taken: false },
+            { x: 310, y: 90, taken: false },
+            { x: 410, y: 220, taken: false },
+            { x: 455, y: 65, taken: false }
+          ],
+          coins: [
+            { x: 175, y: 155, taken: false },
+            { x: 350, y: 175, taken: false }
+          ],
+          enemies: [
+            { x: 195, y: 80, r: 13, vy: 2.0 },
+            { x: 355, y: 220, r: 13, vy: -2.2 }
+          ],
+          collected: 0,
+          coinsGot: 0
+        };
+        document.getElementById("l1-hearts").textContent = "0";
+        document.getElementById("l1-coins").textContent = "0";
+        document.getElementById("l1-door-status").textContent = "Door: Locked 🔒";
+
+        if (l1Anim) cancelAnimationFrame(l1Anim);
+        loopLevel1();
+      }
+
+      function loopLevel1() {
+        if (state.currentScreen !== "screen-lvl1") return;
+        ctx1.clearRect(0, 0, c1.width, c1.height);
+
+        // Background grass & path
+        ctx1.fillStyle = "#eaf7ee";
+        ctx1.fillRect(0, 0, c1.width, c1.height);
+        ctx1.fillStyle = "#fff8f0";
+        ctx1.fillRect(0, 130, c1.width, 60);
+
+        if (!isPaused && !l1.over && !l1.won) {
+          const p = l1.player;
+          if (keys.ArrowUp || keys.KeyW || keys.up) p.y -= p.speed;
+          if (keys.ArrowDown || keys.KeyS || keys.down) p.y += p.speed;
+          if (keys.ArrowLeft || keys.KeyA || keys.left) p.x -= p.speed;
+          if (keys.ArrowRight || keys.KeyD || keys.right) p.x += p.speed;
+          p.x = Math.max(12, Math.min(c1.width - p.size - 12, p.x));
+          p.y = Math.max(12, Math.min(c1.height - p.size - 12, p.y));
+          if (p.invuln > 0) p.invuln--;
+
+          // Move slimes
+          l1.enemies.forEach((en) => {
+            en.y += en.vy;
+            if (en.y < 30 || en.y > c1.height - 30) en.vy *= -1;
+            const dx = p.x + p.size / 2 - en.x;
+            const dy = p.y + p.size / 2 - en.y;
+            if (Math.hypot(dx, dy) < en.r + 12 && p.invuln === 0) {
+              state.health = Math.max(0, state.health - 1);
+              p.invuln = 60;
+              playTone(180, 0.25, "sawtooth", 0.05);
+              updateHUD();
+              if (state.health === 0) {
+                l1.over = true;
+                const b = document.getElementById("l1-banner");
+                b.textContent = "Oops! Out of hearts. Let's try again!";
+                b.className = "banner warn show";
+                document.getElementById("l1-retry-btn").style.display = "inline-flex";
+              }
+            }
+          });
+
+          // Collect hearts
+          l1.hearts.forEach((h) => {
+            if (!h.taken && Math.hypot(p.x + p.size / 2 - h.x, p.y + p.size / 2 - h.y) < 22) {
+              h.taken = true;
+              l1.collected++;
+              state.hearts++;
+              state.score += 10;
+              playTone(720, 0.14);
+              document.getElementById("l1-hearts").textContent = l1.collected;
+              updateHUD();
+              if (l1.collected === 5) {
+                document.getElementById("l1-door-status").textContent = "Door: OPEN! 🚪";
+                showToast("Door unlocked! Head inside!");
+              }
+            }
+          });
+
+          // Collect coins
+          l1.coins.forEach((co) => {
+            if (!co.taken && Math.hypot(p.x + p.size / 2 - co.x, p.y + p.size / 2 - co.y) < 20) {
+              co.taken = true;
+              l1.coinsGot++;
+              state.score += 25;
+              playTone(900, 0.1);
+              document.getElementById("l1-coins").textContent = l1.coinsGot;
+              updateHUD();
+            }
+          });
+
+          // Door check
+          const d = l1.door;
+          if (l1.collected === 5 && p.x + p.size > d.x && p.x < d.x + d.w && p.y + p.size > d.y && p.y < d.y + d.h) {
+            l1.won = true;
+            state.unlockedLevel = Math.max(state.unlockedLevel, 2);
+            updateHUD();
+            playTone(880, 0.3);
+            const b = document.getElementById("l1-banner");
+            b.textContent = "YAY! YOU FOUND YOUR FIRST 5 HEARTS!";
+            b.className = "banner success show";
+            document.getElementById("l1-next-btn").style.display = "inline-flex";
+          }
+        }
+
+        // Draw door
+        ctx1.fillStyle = l1.collected === 5 ? "#8fd1a6" : "#c9a27e";
+        ctx1.fillRect(l1.door.x, l1.door.y, l1.door.w, l1.door.h);
+        ctx1.font = "20px sans-serif";
+        ctx1.fillText(l1.collected === 5 ? "🚪" : "🔒", l1.door.x + 8, l1.door.y + 34);
+
+        // Draw hearts & coins
+        l1.hearts.forEach((h) => {
+          if (!h.taken) { ctx1.font = "22px sans-serif"; ctx1.fillText("❤️", h.x - 11, h.y + 8); }
+        });
+        l1.coins.forEach((co) => {
+          if (!co.taken) { ctx1.font = "20px sans-serif"; ctx1.fillText("🪙", co.x - 10, co.y + 7); }
+        });
+
+        // Draw enemies
+        l1.enemies.forEach((en) => {
+          ctx1.font = "24px sans-serif";
+          ctx1.fillText("👾", en.x - 12, en.y + 9);
+        });
+
+        // Draw player (Sean)
+        ctx1.globalAlpha = l1.player.invuln > 0 && l1.player.invuln % 6 < 3 ? 0.45 : 1;
+        ctx1.font = "26px sans-serif";
+        ctx1.fillText("🧸", l1.player.x - 2, l1.player.y + 22);
+        ctx1.globalAlpha = 1;
+
+        l1Anim = requestAnimationFrame(loopLevel1);
+      }
+
+      document.getElementById("l1-retry-btn").addEventListener("click", () => {
+        state.health = 3;
+        initLevel1();
+      });
+      document.getElementById("l1-next-btn").addEventListener("click", () => showScreen("screen-lvl2"));
+
+      // Keyboard & Touch D-Pad listeners
+      window.addEventListener("keydown", (e) => { keys[e.code] = true; });
+      window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+      document.querySelectorAll(".dpad-btn").forEach((btn) => {
+        const dir = btn.dataset.dir;
+        const on = (e) => { e.preventDefault(); keys[dir] = true; };
+        const off = (e) => { e.preventDefault(); keys[dir] = false; };
+        btn.addEventListener("touchstart", on, { passive: false });
+        btn.addEventListener("touchend", off, { passive: false });
+        btn.addEventListener("mousedown", on);
+        btn.addEventListener("mouseup", off);
+        btn.addEventListener("mouseleave", off);
+      });
+
+      /* =========================================
+         5. LEVEL 2 — QUIZ OF FEELINGS
+         ========================================= */
+      const quizItems = [
+        {
+          q: "What makes a simple day feel special?",
+          opts: ["Hearing from Sean ♡", "A traffic jam", "Forgetting my password", "Rain on my laundry"],
+          ans: 0
+        },
+        {
+          q: "Can a small message make someone smile?",
+          opts: ["Never", "Yes, always! ♡", "Only on Fridays", "Only if it's a meme"],
+          ans: 1
+        },
+        {
+          q: "What is the best thing about being yourself?",
+          opts: ["Pretending to be a robot", "You're one of a kind ♡", "Nothing at all", "Hiding under a blanket"],
+          ans: 1
+        },
+        {
+          q: "What do you think Ali wants to tell you?",
+          opts: ["The Wi-Fi is down", "You're pretty special to Ali ♡", "Did you water the plants?", "It's 3 AM"],
+          ans: 1
+        },
+        {
+          q: "Are you ready for the next adventure?",
+          opts: ["Let's go! ♡", "Wait, let me stretch", "No", "Maybe tomorrow"],
+          ans: 0
+        }
+      ];
+
+      let qIdx = 0;
+      function initLevel2() {
+        qIdx = 0;
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const item = quizItems[qIdx];
+        document.getElementById("q-counter").textContent = `Question ${qIdx + 1} of ${quizItems.length}`;
+        document.getElementById("q-text").textContent = item.q;
+        document.getElementById("q-feedback").className = "banner";
+        document.getElementById("l2-next-q").style.display = "none";
+        document.getElementById("l2-finish").style.display = "none";
+
+        const wrap = document.getElementById("q-options");
+        wrap.innerHTML = "";
+        item.opts.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            const fb = document.getElementById("q-feedback");
+            if (i === item.ans) {
+              btn.classList.add("correct");
+              state.lovePoints += 20;
+              state.score += 20;
+              updateHUD();
+              playTone(760, 0.16);
+              fb.textContent = "Yay! +20 Love Points! 💖";
+              fb.className = "banner success show";
+              if (qIdx < quizItems.length - 1) {
+                document.getElementById("l2-next-q").style.display = "inline-flex";
+              } else {
+                state.unlockedLevel = Math.max(state.unlockedLevel, 3);
+                updateHUD();
+                document.getElementById("l2-finish").style.display = "inline-flex";
+              }
+            } else {
+              playTone(260, 0.18, "triangle");
+              fb.textContent = "Hehe, try again! I know you know the sweet answer. ♡";
+              fb.className = "banner warn show";
+            }
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      document.getElementById("l2-next-q").addEventListener("click", () => { qIdx++; renderQuiz(); });
+      document.getElementById("l2-finish").addEventListener("click", () => showScreen("screen-lvl3"));
+
+      /* =========================================
+         6. LEVEL 3 — HEART COLLECTOR (30s)
+         ========================================= */
+      const c3 = document.getElementById("canvas-lvl3");
+      const ctx3 = c3.getContext("2d");
+      let l3TimerInt = null;
+      let l3Anim = null;
+      let l3 = null;
+
+      function prepareLevel3() {
+        document.getElementById("l3-banner").className = "banner";
+        document.getElementById("l3-start-btn").style.display = "inline-flex";
+        document.getElementById("l3-retry-btn").style.display = "none";
+        document.getElementById("l3-next-btn").style.display = "none";
+        document.getElementById("l3-caught").textContent = "0";
+        document.getElementById("l3-timer").textContent = "30";
+        ctx3.clearRect(0, 0, c3.width, c3.height);
+        ctx3.fillStyle = "#f4effa";
+        ctx3.fillRect(0, 0, c3.width, c3.height);
+        ctx3.fillStyle = "#6d2e46";
+        ctx3.font = "bold 18px Quicksand, sans-serif";
+        ctx3.textAlign = "center";
+        ctx3.fillText("Click 'Start Round' to catch falling hearts! ♡", c3.width / 2, c3.height / 2);
+      }
+
+      function startLevel3() {
+        document.getElementById("l3-start-btn").style.display = "none";
+        document.getElementById("l3-retry-btn").style.display = "none";
+        document.getElementById("l3-next-btn").style.display = "none";
+        document.getElementById("l3-banner").className = "banner";
+
+        l3 = {
+          running: true,
+          caught: 0,
+          time: 30,
+          basketX: c3.width / 2 - 36,
+          basketW: 72,
+          items: [],
+          spawnTick: 0
+        };
+        document.getElementById("l3-caught").textContent = "0";
+        document.getElementById("l3-timer").textContent = "30";
+
+        if (l3TimerInt) clearInterval(l3TimerInt);
+        l3TimerInt = setInterval(() => {
+          if (!l3.running || isPaused) return;
+          l3.time--;
+          document.getElementById("l3-timer").textContent = l3.time;
+          if (l3.time <= 0) {
+            l3.running = false;
+            clearInterval(l3TimerInt);
+            const b = document.getElementById("l3-banner");
+            if (l3.caught >= 10) {
+              state.unlockedLevel = Math.max(state.unlockedLevel, 4);
+              updateHUD();
+              b.textContent = "YOU HAVE A HEART FULL OF LOVE!";
+              b.className = "banner success show";
+              document.getElementById("l3-next-btn").style.display = "inline-flex";
+            } else {
+              b.textContent = `You caught ${l3.caught}/10 hearts. Try again!`;
+              b.className = "banner warn show";
+              document.getElementById("l3-retry-btn").style.display = "inline-flex";
+            }
+          }
+        }, 1000);
+
+        if (l3Anim) cancelAnimationFrame(l3Anim);
+        loopLevel3();
+      }
+
+      function loopLevel3() {
+        if (state.currentScreen !== "screen-lvl3") return;
+        ctx3.clearRect(0, 0, c3.width, c3.height);
+        ctx3.fillStyle = "#eef6fb";
+        ctx3.fillRect(0, 0, c3.width, c3.height);
+
+        if (l3 && l3.running && !isPaused) {
+          if (keys.ArrowLeft || keys.KeyA) l3.basketX -= 6;
+          if (keys.ArrowRight || keys.KeyD) l3.basketX += 6;
+          l3.basketX = Math.max(0, Math.min(c3.width - l3.basketW, l3.basketX));
+
+          l3.spawnTick++;
+          if (l3.spawnTick % 24 === 0) {
+            const roll = Math.random();
+            const type = roll < 0.65 ? "heart" : roll < 0.82 ? "cloud" : "rock";
+            l3.items.push({ x: 20 + Math.random() * (c3.width - 40), y: -20, vy: 2.6 + Math.random() * 1.8, type });
+          }
+
+          l3.items.forEach((it) => {
+            it.y += it.vy;
+            if (it.y > c3.height - 46 && it.y < c3.height - 12 && it.x > l3.basketX && it.x < l3.basketX + l3.basketW) {
+              it.y = c3.height + 100;
+              if (it.type === "heart") {
+                l3.caught++;
+                state.hearts++;
+                state.score += 10;
+                playTone(780, 0.1);
+                document.getElementById("l3-caught").textContent = l3.caught;
+                if (l3.caught >= 10 && l3.running) {
+                  l3.running = false;
+                  clearInterval(l3TimerInt);
+                  state.unlockedLevel = Math.max(state.unlockedLevel, 4);
+                  updateHUD();
+                  const b = document.getElementById("l3-banner");
+                  b.textContent = "YOU HAVE A HEART FULL OF LOVE!";
+                  b.className = "banner success show";
+                  document.getElementById("l3-next-btn").style.display = "inline-flex";
+                }
+              } else {
+                l3.caught = Math.max(0, l3.caught - 1);
+                playTone(190, 0.2, "sawtooth");
+                document.getElementById("l3-caught").textContent = l3.caught;
+              }
+              updateHUD();
+            }
+          });
+          l3.items = l3.items.filter((it) => it.y < c3.height + 30);
+        }
+
+        if (l3) {
+          l3.items.forEach((it) => {
+            ctx3.font = "24px sans-serif";
+            ctx3.fillText(it.type === "heart" ? "💖" : it.type === "cloud" ? "🌧️" : "🪨", it.x - 12, it.y);
+          });
+          ctx3.font = "34px sans-serif";
+          ctx3.fillText("🧺", l3.basketX + 18, c3.height - 16);
+        }
+
+        l3Anim = requestAnimationFrame(loopLevel3);
+      }
+
+      // Mouse / Touch basket control
+      function moveBasket(clientX) {
+        if (!l3) return;
+        const rect = c3.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * c3.width;
+        l3.basketX = Math.max(0, Math.min(c3.width - l3.basketW, x - l3.basketW / 2));
+      }
+      c3.addEventListener("mousemove", (e) => moveBasket(e.clientX));
+      c3.addEventListener("touchmove", (e) => {
+        if (e.touches[0]) moveBasket(e.touches[0].clientX);
+      }, { passive: true });
+
+      document.getElementById("l3-start-btn").addEventListener("click", startLevel3);
+      document.getElementById("l3-retry-btn").addEventListener("click", startLevel3);
+      document.getElementById("l3-next-btn").addEventListener("click", () => showScreen("screen-lvl4"));
+
+      /* =========================================
+         7. LEVEL 4 — SECRET MEMORY CASTLE
+         ========================================= */
+      const doorsUnlocked = { 1: false, 2: false, 3: false, 4: false };
+
+      function unlockDoor(num, msgEl, note) {
+        doorsUnlocked[num] = true;
+        document.getElementById(`d${num}-status`).textContent = "Unlocked ✓";
+        document.querySelector(`.door-btn[data-door="${num}"]`).classList.add("unlocked");
+        msgEl.textContent = `Door ${num} Unlocked! "${note}"`;
+        msgEl.className = "banner love show";
+        state.lovePoints += 15;
+        updateHUD();
+        playTone(840, 0.18);
+        if (doorsUnlocked[1] && doorsUnlocked[2] && doorsUnlocked[3] && doorsUnlocked[4]) {
+          state.unlockedLevel = Math.max(state.unlockedLevel, 5);
+          updateHUD();
+          document.getElementById("l4-next-btn").style.display = "inline-flex";
+        }
+      }
+
+      document.querySelectorAll(".door-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const d = btn.dataset.door;
+          document.querySelectorAll(".puzzle-box").forEach((p) => p.classList.remove("active"));
+          document.getElementById(`puzzle-${d}`).classList.add("active");
+        });
+      });
+
+      // Door 1: Unscramble
+      const targetWords = ["You", "make", "me", "smile"];
+      let pickedWords = [];
+      const bank = document.getElementById("scramble-bank");
+      const slot = document.getElementById("scramble-slot");
+
+      function renderScramble() {
+        bank.innerHTML = "";
+        ["smile", "You", "me", "make"].forEach((w) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "word-chip";
+          b.textContent = w;
+          b.addEventListener("click", () => {
+            pickedWords.push(w);
+            slot.textContent = pickedWords.join(" ");
+            b.disabled = true;
+            b.style.opacity = "0.4";
+          });
+          bank.appendChild(b);
+        });
+      }
+      renderScramble();
+
+      document.getElementById("scramble-reset").addEventListener("click", () => {
+        pickedWords = [];
+        slot.textContent = "Tap words in order below...";
+        renderScramble();
+      });
+
+      document.getElementById("scramble-check").addEventListener("click", () => {
+        const msg = document.getElementById("p1-msg");
+        if (pickedWords.join(" ") === targetWords.join(" ")) {
+          unlockDoor(1, msg, "Sometimes, the smallest things become the sweetest memories.");
+        } else {
+          msg.textContent = "Almost! Try: You make me smile";
+          msg.className = "banner warn show";
+        }
+      });
+
+      // Door 2: Emoji
+      document.querySelectorAll(".emoji-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          const msg = document.getElementById("p2-msg");
+          if (b.dataset.ok === "true") {
+            unlockDoor(2, msg, "Every little message from you brightens my day.");
+          } else {
+            msg.textContent = "Not quite — look at the 💌 and 😊!";
+            msg.className = "banner warn show";
+          }
+        });
+      });
+
+      // Door 3: Memory Match
+      const memSymbols = ["❤️", "❤️", "🌸", "🌸", "⭐", "⭐", "🧸", "🧸"].sort(() => Math.random() - 0.5);
+      const memGrid = document.getElementById("memory-grid");
+      let flipped = [];
+      let matched = 0;
+
+      memSymbols.forEach((sym) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "mem-card";
+        card.textContent = "?";
+        card.addEventListener("click", () => {
+          if (card.classList.contains("flipped") || card.classList.contains("matched") || flipped.length === 2) return;
+          card.classList.add("flipped");
+          card.textContent = sym;
+          flipped.push({ card, sym });
+          if (flipped.length === 2) {
+            if (flipped[0].sym === flipped[1].sym) {
+              flipped[0].card.classList.add("matched");
+              flipped[1].card.classList.add("matched");
+              matched += 2;
+              flipped = [];
+              if (matched === memSymbols.length) {
+                unlockDoor(3, document.getElementById("p3-msg"), "You remembered every sweet piece of our little story.");
+              }
+            } else {
+              setTimeout(() => {
+                flipped.forEach((f) => { f.card.classList.remove("flipped"); f.card.textContent = "?"; });
+                flipped = [];
+              }, 650);
+            }
+          }
+        });
+        memGrid.appendChild(card);
+      });
+
+      // Door 4: Secret Code
+      document.getElementById("code-check-btn").addEventListener("click", () => {
+        const val = document.getElementById("secret-code-input").value.trim();
+        const msg = document.getElementById("p4-msg");
+        if (val === "1413") {
+          unlockDoor(4, msg, "The castle gate is open — Ali is waiting inside.");
+        } else {
+          msg.textContent = "Hint: try typing 1413 ♡";
+          msg.className = "banner warn show";
+        }
+      });
+
+      document.getElementById("l4-next-btn").addEventListener("click", () => showScreen("screen-final"));
+
+      /* =========================================
+         8. FINAL LEVEL — CONFESSION & CONFETTI
+         ========================================= */
+      document.getElementById("open-final-envelope").addEventListener("click", (e) => {
+        e.currentTarget.style.display = "none";
+        document.getElementById("final-letter").classList.add("open");
+        playTone(680, 0.25);
+      });
+
+      document.getElementById("btn-confess-yes").addEventListener("click", () => {
+        state.confessionState = "accepted";
+        state.unlockedLevel = 6;
+        updateHUD();
+        document.getElementById("outcome-maybe").className = "banner love";
+        document.getElementById("outcome-yes").className = "banner love show";
+        document.getElementById("to-thankyou-btn").style.display = "inline-flex";
+        document.getElementById("to-hopes-btn").style.display = "none";
+        document.getElementById("to-bonus-btn").style.display = "inline-flex";
+        launchConfetti();
+        setTimeout(() => showScreen("screen-thankyou"), 1800);
+      });
+
+      document.getElementById("btn-confess-maybe").addEventListener("click", () => {
+        state.confessionState = "declined";
+        state.unlockedLevel = Math.min(state.unlockedLevel, 5);
+        updateHUD();
+        document.getElementById("outcome-yes").className = "banner love";
+        document.getElementById("outcome-maybe").className = "banner love show";
+        document.getElementById("to-thankyou-btn").style.display = "none";
+        document.getElementById("to-hopes-btn").style.display = "inline-flex";
+        document.getElementById("to-bonus-btn").style.display = "none";
+        setTimeout(() => showScreen("screen-hopes"), 1200);
+      });
+
+      document.getElementById("to-thankyou-btn").addEventListener("click", () => showScreen("screen-thankyou"));
+      document.getElementById("to-hopes-btn").addEventListener("click", () => showScreen("screen-hopes"));
+      document.getElementById("thankyou-to-bonus").addEventListener("click", () => showScreen("screen-bonus"));
+      document.getElementById("hopes-replay-btn").addEventListener("click", () => {
+        state = { ...defaultState };
+        updateHUD();
+        showScreen("screen-menu");
+        showToast("Game restarted!");
+      });
+      document.getElementById("to-bonus-btn").addEventListener("click", () => showScreen("screen-bonus"));
+
+      const confCanvas = document.getElementById("confetti-canvas");
+      const confCtx = confCanvas.getContext("2d");
+      let confPieces = [];
+
+      function launchConfetti() {
+        confCanvas.width = window.innerWidth;
+        confCanvas.height = window.innerHeight;
+        const pal = ["#a2d2ff", "#bde0fe", "#ffc8dd", "#ffafcc", "#1d3557", "#c9184a"];
+        for (let i = 0; i < 100; i++) {
+          confPieces.push({
+            x: Math.random() * confCanvas.width,
+            y: -20 - Math.random() * confCanvas.height * 0.5,
+            s: 10 + Math.random() * 12,
+            c: pal[Math.floor(Math.random() * pal.length)],
+            vy: 2.2 + Math.random() * 3,
+            vx: -1.2 + Math.random() * 2.4
+          });
+        }
+        (function tick() {
+          confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+          confPieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            confCtx.fillStyle = p.c;
+            confCtx.font = `${p.s}px sans-serif`;
+            confCtx.fillText("♡", p.x, p.y);
+          });
+          confPieces = confPieces.filter((p) => p.y < confCanvas.height + 30);
+          if (confPieces.length > 0) requestAnimationFrame(tick);
+        })();
+      }
+
+      /* =========================================
+         9. BONUS LEVEL — TABS & PRINTABLES
+         ========================================= */
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".gift-pane").forEach((p) => p.classList.remove("active"));
+          document.getElementById(`pane-${tab}`).classList.add("active");
+          document.body.className = `print-${tab}`;
+        });
+      });
+
+      const printableCard = document.getElementById("printable-card");
+      const pageSizeStyle = document.getElementById("dynamic-page-size");
+
+      document.getElementById("size-a5-btn").addEventListener("click", (e) => {
+        e.currentTarget.classList.add("active");
+        document.getElementById("size-a6-btn").classList.remove("active");
+        printableCard.className = "printable-card size-a5";
+        pageSizeStyle.textContent = "@page { size: A5 portrait; margin: 0; }";
+      });
+
+      document.getElementById("size-a6-btn").addEventListener("click", (e) => {
+        e.currentTarget.classList.add("active");
+        document.getElementById("size-a5-btn").classList.remove("active");
+        printableCard.className = "printable-card size-a6";
+        pageSizeStyle.textContent = "@page { size: A6 portrait; margin: 0; }";
+      });
+
+      document.getElementById("toggle-editor-btn").addEventListener("click", () => {
+        document.getElementById("card-editor").classList.toggle("show");
+      });
+
+      document.getElementById("card-input").addEventListener("input", (e) => {
+        document.getElementById("card-text-display").textContent = e.target.value;
+      });
+
+      document.getElementById("print-card-btn").addEventListener("click", () => {
+        document.body.className = "print-card";
+        window.print();
+      });
+
+      document.getElementById("print-bouquet-btn").addEventListener("click", () => {
+        document.body.className = "print-bouquet";
+        window.print();
+      });
+
+      document.getElementById("print-coupons-btn").addEventListener("click", () => {
+        document.body.className = "print-coupons";
+        window.print();
+      });
+
+      document.getElementById("back-to-menu-btn").addEventListener("click", () => showScreen("screen-menu"));
+    })();
+  </script>
+</body>
+</html>
